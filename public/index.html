@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Log Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="header-content">
+          <h1><i class="fas fa-terminal"></i> Real-Time Log Viewer</h1>
+          <div class="status-indicator">
+            <span id="connectionStatus" class="status offline">
+              <i class="fas fa-circle"></i> Disconnected
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-content">
+        <div class="sidebar">
+          <div class="file-upload-section">
+            <h3><i class="fas fa-file-upload"></i> Log File</h3>
+            <div class="file-input-group">
+              <input
+                type="text"
+                id="logFilePath"
+                placeholder="Enter log file path (e.g., /var/log/app.log)"
+              />
+              <button id="setLogFile" class="btn btn-primary">
+                <i class="fas fa-play"></i> Start Watching
+              </button>
+            </div>
+            <div id="currentFile" class="current-file">
+              <span>No file selected</span>
+            </div>
+          </div>
+
+          <div class="stats-section">
+            <h3><i class="fas fa-chart-bar"></i> Statistics</h3>
+            <div class="stat-item">
+              <span class="stat-label">Total Lines:</span>
+              <span id="totalLines" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Connected Clients:</span>
+              <span id="connectedClients" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Last Update:</span>
+              <span id="lastUpdate" class="stat-value">Never</span>
+            </div>
+          </div>
+
+          <div class="controls-section">
+            <h3><i class="fas fa-cog"></i> Controls</h3>
+            <div class="control-group">
+              <button id="clearLogs" class="btn btn-secondary">
+                <i class="fas fa-trash"></i> Clear Display
+              </button>
+              <button id="autoScroll" class="btn btn-secondary active">
+                <i class="fas fa-arrow-down"></i> Auto-scroll
+              </button>
+            </div>
+            <div class="control-group">
+              <label for="maxLines">Max Lines:</label>
+              <select id="maxLines" class="form-select">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-viewer">
+          <div class="log-header">
+            <h2><i class="fas fa-list"></i> Live Log Stream</h2>
+            <div class="log-controls">
+              <button id="pauseResume" class="btn btn-small">
+                <i class="fas fa-pause"></i> Pause
+              </button>
+              <button id="exportLogs" class="btn btn-small btn-secondary">
+                <i class="fas fa-download"></i> Export
+              </button>
+            </div>
+          </div>
+
+          <div class="log-container">
+            <div id="logContent" class="log-content">
+              <div class="welcome-message">
+                <i class="fas fa-info-circle"></i>
+                <p>Select a log file to start monitoring in real-time</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
